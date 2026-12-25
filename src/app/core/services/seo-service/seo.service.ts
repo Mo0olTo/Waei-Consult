@@ -25,7 +25,7 @@ export class SeoService {
     'واعي مختبر شركات. استشارات وحوكمة ودعم لاتخاذ القرار، لنقل المؤسسات من معالجة المشكلات إلى قرارات استباقية تدعم النمو والاستدامة.';
 
   // One shared image for all pages
-  private readonly ogImage = `${this.baseUrl}/og-image.jpg`;
+  private readonly ogImage = `${this.baseUrl}/og-image.webp`;
 
   constructor() {
     // Update SEO after every successful navigation
