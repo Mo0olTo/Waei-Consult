@@ -98,7 +98,7 @@ export class SeoService {
 
     this.meta.updateTag({
       property: 'og:image:type',
-      content: 'image/jpeg',
+      content: 'image/webp',
     });
 
     this.meta.updateTag({
