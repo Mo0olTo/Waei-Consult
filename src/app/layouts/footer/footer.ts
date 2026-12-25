@@ -24,7 +24,7 @@ export class Footer {
   protected readonly socialLinks: SocialLink[] = [
     { icon: 'instagram', href: 'https://www.instagram.com/waei.consult/', label: 'إنستغرام' },
     { icon: 'facebook', href: 'https://www.facebook.com/WaeiConsult', label: 'فيسبوك' },
-    // { icon: 'linkedin', href: '#', label: 'لينكدإن' },
+    { icon: 'linkedin', href: 'https://www.linkedin.com/company/waei-consult', label: 'لينكدإن' },
     { icon: 'whatsapp', href: 'https://wa.me/201061510041', label: 'واتساب' },
 
   ];
