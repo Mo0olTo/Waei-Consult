@@ -19,13 +19,15 @@ export class SeoService {
   private readonly document = inject(DOCUMENT);
 
   private readonly baseUrl = 'https://www.waei-consult.com';
+
   private readonly defaultTitle = 'واعي | مختبر الشركات';
 
   private readonly defaultDescription =
     'واعي مختبر شركات. استشارات وحوكمة ودعم لاتخاذ القرار، لنقل المؤسسات من معالجة المشكلات إلى قرارات استباقية تدعم النمو والاستدامة.';
 
-  // One shared image for all pages
-  private readonly ogImage = `${this.baseUrl}/og-image.webp`;
+  // One shared OG image for all pages
+  private readonly ogImage =
+    `${this.baseUrl}/images/logo/og-image.webp`;
 
   constructor() {
     // Update SEO after every successful navigation
@@ -102,6 +104,11 @@ export class SeoService {
     });
 
     this.meta.updateTag({
+      property: 'og:image:alt',
+      content: 'واعي | مختبر الشركات',
+    });
+
+    this.meta.updateTag({
       property: 'og:type',
       content: 'website',
     });
@@ -154,15 +161,18 @@ export class SeoService {
 
     // Normalize trailing slash
     const normalizedPath =
-      cleanPath === '/' ? '/' : cleanPath.replace(/\/+$/, '');
+      cleanPath === '/'
+        ? '/'
+        : cleanPath.replace(/\/+$/, '');
 
     return `${this.baseUrl}${normalizedPath}`;
   }
 
   private updateCanonicalUrl(url: string): void {
-    let canonical = this.document.querySelector<HTMLLinkElement>(
-      'link[rel="canonical"]'
-    );
+    let canonical =
+      this.document.querySelector<HTMLLinkElement>(
+        'link[rel="canonical"]'
+      );
 
     if (!canonical) {
       canonical = this.document.createElement('link');
